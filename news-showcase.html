@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stanford Cardinal Academy Student Showcase | Mosaic Cognition</title>
+  <meta name="description" content="Five students from our comic literacy course at Cardinal Academy presented the stories and comics they made with MOSAIC.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* News article page. Styles are kept here so they can't clash with other pages. */
+    .article { max-width: 1040px; margin: 0 auto; padding: 40px 16px 72px; }
+    .article .back-link { margin-bottom: 20px; }
+    .kicker {
+      display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 16px;
+      font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    }
+    .kicker .tag { color: var(--paper); background: var(--accent); padding: 2px 9px; }
+    .headline { margin: 0 0 32px; line-height: 1.02; }
+    .headline .l1 { display: block; font-size: clamp(36px, 5.6vw, 62px); }
+    .headline .l2 { display: block; font-size: clamp(48px, 8vw, 92px); font-style: italic; color: var(--accent); }
+
+    /* ---- photo carousel ---- */
+    .carousel { position: relative; margin: 0 0 12px; background: var(--ink); }
+    .track {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .track::-webkit-scrollbar { display: none; }
+    .slide { flex: 0 0 100%; scroll-snap-align: center; margin: 0; position: relative; aspect-ratio: 3 / 2; }
+    .slide > img, .slide .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ph { display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px;
+          font-size: 15px; color: var(--ink); }
+    .slide figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 16px;
+      background: linear-gradient(transparent, rgba(20,18,16,.78)); color: #fff; font-size: 15px; line-height: 1.45;
+    }
+    .nav {
+      position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border: 0; border-radius: 50%;
+      background: rgba(248,245,239,.92); color: var(--ink); font-size: 22px; cursor: pointer;
+      display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0,0,0,.2);
+    }
+    .nav:hover { background: var(--paper); color: var(--accent); }
+    /* arrows stay faint until the pointer is over the photos (or they get keyboard focus) */
+    @media (hover: hover) {
+      .nav { opacity: .3; transition: opacity .2s; }
+      .carousel:hover .nav, .nav:focus-visible { opacity: 1; }
+    }
+    .nav.prev { left: 14px; } .nav.next { right: 14px; }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 44px; }
+    .dots { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dots button { width: 28px; height: 4px; padding: 0; border: 0; background: var(--line); cursor: pointer; }
+    .dots button[aria-current="true"] { background: var(--accent); }
+    .count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .play { border: 1px solid var(--line); background: none; font: 600 12px var(--sans); letter-spacing: .08em;
+            text-transform: uppercase; padding: 8px 12px; cursor: pointer; color: var(--muted); min-height: 36px; }
+    .play:hover { color: var(--ink); border-color: var(--ink); }
+
+    /* ---- story: one reading column + a small details panel ---- */
+    .story { display: grid; grid-template-columns: minmax(0, 660px) minmax(0, 260px); justify-content: space-between; gap: 56px; align-items: start; }
+    .prose p { margin: 0 0 22px; font-size: 18px; line-height: 1.75; color: var(--body); }
+    .prose > p:first-child::first-letter {
+      float: left; margin: 6px 10px 0 0; font-family: var(--serif); font-size: 74px; line-height: .8; color: var(--accent);
+    }
+    .prose h2 { margin: 40px 0 12px; font-size: 30px; line-height: 1.15; }
+    .said { margin: 40px 0; padding: 26px 0; border-left: 0; background: none; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    .said p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 32px; line-height: 1.25; color: var(--ink); }
+    .said cite { display: block; font-family: var(--sans); margin-top: 12px; font-style: normal; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    .details { position: sticky; top: 90px; font-size: 15px; }
+    .details h3 { margin: 0 0 6px; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .details dl { margin: 0; border-top: 2px solid var(--ink); }
+    .details div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .details dt { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .details dd { margin: 2px 0 0; color: var(--ink); line-height: 1.45; }
+    .details .links { margin-top: 16px; display: grid; gap: 6px; font-weight: 500; }
+    .fill { background: rgba(140,59,42,.12); padding: 0 3px; }
+
+    @media (max-width: 820px) {
+      .story { grid-template-columns: 1fr; gap: 28px; }
+      .details { position: static; }
+      .nav { width: 40px; height: 40px; font-size: 18px; }
+    }
+    @media (max-width: 560px) {
+      .slide { aspect-ratio: 4 / 3; }
+      .slide figcaption { font-size: 13px; padding: 28px 14px 12px; }
+      .said p { font-size: 25px; }
+      .prose p { font-size: 17px; }
+      .dots button { width: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }
+    /* ---- photos between paragraphs ---- */
+    .overlap { position: relative; aspect-ratio: 16 / 9; margin: 36px 0 44px; }
+    .overlap img { position: absolute; width: 53%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
+                   border: 6px solid #fff; box-shadow: 0 6px 22px rgba(0,0,0,.18); }
+    .overlap .one { left: 0; top: 0; transform: rotate(-1.5deg); }
+    .overlap .two { right: 0; bottom: 0; transform: rotate(1.5deg); }
+    @media (max-width: 600px) {
+      .overlap { aspect-ratio: 16 / 10; }
+      .overlap img { width: 57%; border-width: 4px; }
+    }
+    /* scrapbook slide: four small photos laid out like prints on a table. Cards only
+       overlap at corners with no faces in them. Positions are % of a 3:2 board. */
+    .slide .mat { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #ECE4D7; }
+    .scrap { position: relative; width: 100%; aspect-ratio: 3 / 2; }
+    .scrap img { position: absolute; display: block; object-fit: cover; border: 5px solid #fff;
+                 box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+    .scrap .c-group   { left: 2%;  top: 13%; width: 58%; aspect-ratio: 4 / 3; transform: rotate(-2deg); }
+    .scrap .c-table   { left: 58%; top: 3%;  width: 20%; aspect-ratio: 3 / 4; transform: rotate(3deg); z-index: 2; }
+    .scrap .c-present { left: 78%; top: 8%;  width: 20%; aspect-ratio: 3 / 4; transform: rotate(-2.5deg); }
+    .scrap .c-student { left: 66%; top: 49%; width: 22%; aspect-ratio: 3 / 4; transform: rotate(-3deg); z-index: 3; }
+    @media (max-width: 600px) { .scrap img { border-width: 3px; } }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="inner">
+    <a class="site-name" href="index.html">Mosaic Cognition</a>
+    <nav class="tabs" aria-label="Main">
+      <a href="index.html">Home</a><a href="work.html">Our Work</a><a href="team.html">Team</a>
+      <a href="news.html" aria-current="page">News</a><a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article">
+  <a class="back-link" href="news.html"><span aria-hidden="true">&larr;</span> All news</a>
+
+  <p class="kicker"><span class="tag">Event</span><span>December 3, 2026</span><span>Stanford University</span></p>
+  <h1 class="headline"><span class="l1">Stanford Cardinal Academy</span><span class="l2">Student Showcase</span></h1>
+
+  <!-- Photos: one <figure class="slide"> per photo, in order (images/news/showcase-NN.jpg,
+       1600px JPG, location data removed). Originals are in images/dec_3rd_showcase/ (not in git). -->
+  <section class="carousel" aria-roledescription="carousel" aria-label="Photos from the showcase">
+    <div class="track" tabindex="0">
+      <figure class="slide"><img src="images/news/showcase-01.jpg" alt="A large room at Stanford with round tables and easels holding the students' comic posters."></figure>
+      <figure class="slide"><img src="images/news/showcase-02.jpg" alt="Dr. Alexander Blum speaks at the front of the room while the students stand together on the right." loading="lazy"></figure>
+      <figure class="slide"><img src="images/news/showcase-03.jpg" alt="The students stand together in the middle of the room, with comic pages laid out on a table in front." loading="lazy"></figure>
+      <figure class="slide"><div class="mat"><div class="scrap">
+        <img class="c-group" src="images/news/extra-group.jpg" alt="The students with Dr. Blum in front of a comic poster." loading="lazy">
+        <img class="c-table" src="images/news/extra-table.jpg" alt="Students smile around a table covered with a printed comic." loading="lazy">
+        <img class="c-present" src="images/news/extra-student-present.jpg" alt="A student points to their comic while a guest listens." loading="lazy">
+        <img class="c-student" src="images/news/extra-student.jpg" alt="A student smiles beside a table of printed comic pages." loading="lazy">
+      </div></div></figure>
+      <figure class="slide"><img src="images/news/showcase-04.jpg" alt="A student stands beside their comic poster and talks with guests." loading="lazy"></figure>
+      <figure class="slide"><img src="images/news/showcase-05.jpg" alt="Two comic posters on easels, each with panels and the student's written story beside them." loading="lazy"></figure>
+      <figure class="slide"><img src="images/news/showcase-06.jpg" alt="Comic posters on easels and printed comic pages on a table." loading="lazy"></figure>
+      <figure class="slide"><img src="images/news/showcase-07.jpg" alt="Two comic posters on easels by the window." loading="lazy"></figure>
+      <figure class="slide"><img src="images/news/showcase-08.jpg" alt="A poster titled Common Types of Lines in Visual Narratives, lying on a table." loading="lazy"></figure>
+      <figure class="slide"><img src="images/news/showcase-09.jpg" alt="Dr. Blum talks with two members of the MOSAIC team in front of a student's poster." loading="lazy"></figure>
+      <figure class="slide"><img src="images/news/showcase-10.jpg" alt="Dr. Blum and two members of the MOSAIC team smile and give a thumbs up." loading="lazy"></figure>
+    </div>
+    <button class="nav prev" aria-label="Previous photo">&larr;</button>
+    <button class="nav next" aria-label="Next photo">&rarr;</button>
+  </section>
+  <div class="bar">
+    <div class="dots" role="tablist" aria-label="Choose a photo"></div>
+    <span class="count" aria-live="polite"></span>
+    <button class="play" aria-pressed="true">Pause</button>
+  </div>
+
+  <div class="story">
+    <article class="prose">
+      <p>On the afternoon of December 3, a room at Stanford became a gallery of student writing. Posters lined the walls and printed pages covered the tables, each one a story a student had written and then turned into a comic. One at a time, the students stood beside their work and talked guests through it: what happens, why it happens, and why they chose to tell it that way.</p>
+      <p>The authors are adult learners with intellectual disabilities at Cardinal Academy. This fall they took a ten-week reading and writing course taught by Dr. Alexander Blum through his program, Enrich Your Academics. It was not a remedial class. Dr. Blum ran it as a writers' community, in the style of a book club: the students read stories together, talked about them, connected them to their own lives, and then wrote their own. The showcase closed the course.</p>
+
+      <div class="overlap">
+        <img class="one" src="images/news/extra-blum-1.jpg" alt="Dr. Blum speaks to the room, with students standing by the posters on the left." loading="lazy">
+        <img class="two" src="images/news/extra-blum-2.jpg" alt="Dr. Blum gestures as he speaks beside a student's comic poster." loading="lazy">
+      </div>
+
+      <h2>Seeing how a story works</h2>
+      <p>MOSAIC was the course's main tool. It makes the structure of a story visible: who is in it, where it happens, what happens, and why. Students wrote each part of their story in their own words, and MOSAIC turned the writing into comic panels that follow that structure, keeping the sentences exactly as the students wrote them. Seeing a story laid out panel by panel made it easier to check whether the events connected and whether a reader could follow along.</p>
+      <p>Then the students revised. When a panel did not show what they meant, they went back to the words: adding a detail, making a character's goal clearer, or trying a different word, with MOSAIC showing how difficult each word is. Reading, talking, picturing and rewriting fed into one another, draft after draft.</p>
+
+      <blockquote class="said">
+        <p>“<span class="fill">The best thing someone said on the day.</span>”</p>
+        <cite><span class="fill">Name, role</span></cite>
+      </blockquote>
+
+      <p>At the showcase, guests moved from poster to poster, reading the stories and asking the students about their characters and the choices they had made. The students answered as authors. They could explain why each event happened and why they had written it the way they did.</p>
+      <p>For us, the afternoon was a reminder of why we build MOSAIC. The pictures help, but they are there to serve the story and the reader's understanding of it. The words, and every decision behind them, belonged to the students. What we learned from this class will shape what we build next.</p>
+
+      <p>Thank you to Dr. Blum, to Cardinal Academy, and to the families and guests who came. Most of all, thank you to the students for sharing their stories.</p>
+
+    </article>
+
+    <aside class="details" aria-label="Event details">
+      <h3>Details</h3>
+      <dl>
+        <div><dt>When</dt><dd>December 3, 2026 · 1:00 PM</dd></div>
+        <div><dt>Where</dt><dd>Stanford University</dd></div>
+        <div><dt>Who</dt><dd>Students from Dr. Alexander Blum’s fall course at Cardinal Academy</dd></div>
+        <div><dt>Course</dt><dd>Fall 2026 · 10 weeks</dd></div>
+        <div><dt>Made with</dt><dd>MOSAIC</dd></div>
+      </dl>
+      <p class="links"><a href="work.html">About MOSAIC &rarr;</a><a href="index.html#contact">Contact us &rarr;</a></p>
+    </aside>
+  </div>
+</main>
+
+<footer><div class="inner">&copy; 2026 Mosaic Cognition, Inc.</div></footer>
+
+<script>
+(function () {
+  const root = document.querySelector(".carousel");
+  const track = root.querySelector(".track");
+  const slides = [...track.children];
+  const dots = document.querySelector(".dots");
+  const count = document.querySelector(".count");
+  const play = document.querySelector(".play");
+  const DELAY = 5000;
+  let i = 0, timer = null, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  slides.forEach((s, n) => {
+    s.setAttribute("aria-roledescription", "slide");
+    s.setAttribute("aria-label", `${n + 1} of ${slides.length}`);
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", `Photo ${n + 1}`);
+    b.onclick = () => { go(n); restart(); };
+    dots.appendChild(b);
+  });
+
+  function show(n) {
+    i = n;
+    [...dots.children].forEach((b, k) => b.setAttribute("aria-current", k === n));
+    count.textContent = `${n + 1} / ${slides.length}`;
+  }
+  function go(n) {
+    n = (n + slides.length) % slides.length;
+    track.scrollTo({ left: slides[n].offsetLeft });
+    show(n);
+  }
+  // keep dots in sync when people swipe or scroll the track themselves
+  track.addEventListener("scroll", () => {
+    const n = Math.round(track.scrollLeft / track.clientWidth);
+    if (n !== i) show(n);
+  }, { passive: true });
+
+  root.querySelector(".prev").onclick = () => { go(i - 1); restart(); };
+  root.querySelector(".next").onclick = () => { go(i + 1); restart(); };
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(i + 1); restart(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(i - 1); restart(); }
+  });
+
+  function stop() { clearInterval(timer); timer = null; }
+  function start() { stop(); if (playing) timer = setInterval(() => go(i + 1), DELAY); }
+  function restart() { start(); }
+  function setPlaying(p) {
+    playing = p; play.textContent = p ? "Pause" : "Play"; play.setAttribute("aria-pressed", p); start();
+  }
+  play.onclick = () => setPlaying(!playing);
+  // pause while the pointer or keyboard focus is on the photos
+  root.addEventListener("mouseenter", stop);
+  root.addEventListener("mouseleave", start);
+  root.addEventListener("focusin", stop);
+  root.addEventListener("focusout", start);
+
+  show(0); setPlaying(playing);
+})();
+</script>
+</body>
+</html>
