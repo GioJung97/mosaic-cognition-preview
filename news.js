@@ -9,8 +9,8 @@
 const NEWS = [
   {
     date: "2026-12-03",
-    title: "Stanford Cardinal Academy Student Showcase",
-    text: "Students from Dr. Alexander Blum's fall reading and writing course at Cardinal Academy presented their original stories, written in their own words and turned into comics with MOSAIC.",
+    title: "Stanford Cardinal Academy Author Showcase",
+    text: "Authors from Dr. Alexander Blum's fall reading and writing course at Cardinal Academy presented their original stories, written in their own words and turned into comics with MOSAIC.",
     where: "Stanford University · 1:00 PM PST",
     start: "2026-12-03T13:00:00-08:00",
     event: true,
